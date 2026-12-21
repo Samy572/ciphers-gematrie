@@ -21,3 +21,10 @@ export function calcCapitals(text: string, table: Table): number {
 	}
 	return sum;
 }
+
+// Hebrew has no case, and text copied from PDFs or old fonts can hold
+// presentation forms (שׁ as one code point, ligatures, wide letters) that
+// only NFKD turns back into plain letters.
+export function calcHebrewValue(text: string, table: Table): number {
+	return calcCapitals(text.normalize('NFKD'), table);
+}
