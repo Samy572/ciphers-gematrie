@@ -37,6 +37,15 @@ describe('misparHechrachi', () => {
 	it('ignores spaces, punctuation and Latin letters', () => {
 		expect(misparHechrachi('שלום, hello עולם!')).toBe(376 + 146);
 	});
+
+	// Presentation forms are single code points found in text copied from
+	// PDFs or old fonts; they must count as the letters they stand for.
+	it('counts presentation forms as their letters', () => {
+		expect(misparHechrachi('\uFB2A')).toBe(300); // shin with shin dot
+		expect(misparHechrachi('\uFB35')).toBe(6); // vav with dagesh
+		expect(misparHechrachi('\uFB21')).toBe(1); // wide alef
+		expect(misparHechrachi('\uFB4F')).toBe(1 + 30); // alef-lamed ligature
+	});
 });
 
 describe('misparGadol', () => {
@@ -54,5 +63,9 @@ describe('misparGadol', () => {
 	it('sums a word, ignoring vowel points', () => {
 		expect(misparGadol('שלום')).toBe(300 + 30 + 6 + 600);
 		expect(misparGadol('שָׁלוֹם')).toBe(936);
+	});
+
+	it('counts presentation forms of final letters as final letters', () => {
+		expect(misparGadol('\uFB3A')).toBe(500); // final kaf with dagesh
 	});
 });

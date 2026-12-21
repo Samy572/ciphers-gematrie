@@ -1,10 +1,15 @@
 import { Table } from "./types/table.js";
 
-// Case-insensitive. No alphabet filter: any character missing from the table
-// (spaces, accents, Hebrew vowel points...) is worth 0, so the same function
-// serves Latin and Hebrew tables.
+// Helper to clean text
+function cleanText(text: string) {
+	return text.toUpperCase().replace(/[^A-Z]/g, '');
+}
+
+// Calculate value
 export function calcValue(text: string, table: Table): number {
-	return calcCapitals(text.toUpperCase(), table);
+  return cleanText(text)
+	.split('')
+	.reduce((sum, char) => sum + (table[char] || 0), 0);
 }
 
 // Capital added, mixed
@@ -15,4 +20,11 @@ export function calcCapitals(text: string, table: Table): number {
 		if (val) sum += val;
 	}
 	return sum;
+}
+
+// Hebrew has no case, and text copied from PDFs or old fonts can hold
+// presentation forms (שׁ as one code point, ligatures, wide letters) that
+// only NFKD turns back into plain letters.
+export function calcHebrewValue(text: string, table: Table): number {
+	return calcCapitals(text.normalize('NFKD'), table);
 }
