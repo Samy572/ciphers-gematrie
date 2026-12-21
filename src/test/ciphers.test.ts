@@ -2,15 +2,15 @@ import { describe, it, expect } from 'vitest';
 import { ciphers, createCipher } from '../index.js';
 
 describe('ciphers', () => {
-	// Results published in 2.x: a minor release must not change any of them.
-	// Standard is 52 (same as Ordinal) since 2.0.0, a bug fixed in 3.0.0.
-	it('returns the 2.x value of every cipher for hello', () => {
+	// Same values as the README quick start. Changing any of them changes
+	// results for existing users, so it needs a major release.
+	it('returns the value of every cipher for hello', () => {
 		expect(ciphers('hello')).toEqual({
 			Ordinal: 52,
 			Reduction: 25,
 			ReverseOrdinal: 83,
 			ReverseReduction: 20,
-			Standard: 52,
+			Standard: 133,
 			Latin: 103,
 			Sumerian: 312,
 			ReverseSumerian: 498,
