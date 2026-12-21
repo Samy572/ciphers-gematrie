@@ -1,15 +1,10 @@
 import { Table } from "./types/table.js";
 
-// Helper to clean text
-function cleanText(text: string) {
-	return text.toUpperCase().replace(/[^A-Z]/g, '');
-}
-
-// Calculate value
+// Case-insensitive. No alphabet filter: any character missing from the table
+// (spaces, accents, Hebrew vowel points...) is worth 0, so the same function
+// serves Latin and Hebrew tables.
 export function calcValue(text: string, table: Table): number {
-  return cleanText(text)
-	.split('')
-	.reduce((sum, char) => sum + (table[char] || 0), 0);
+	return calcCapitals(text.toUpperCase(), table);
 }
 
 // Capital added, mixed
