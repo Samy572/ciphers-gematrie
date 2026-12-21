@@ -112,14 +112,19 @@ console.log(myCustomCipher('hello'));
 ## Hebrew gematria
 
 Hebrew ciphers take Hebrew text. Vowel points, cantillation marks, spaces
-and non-Hebrew characters are ignored; final letters (ך ם ן ף ץ) are worth
-the same as their regular form.
+and non-Hebrew characters are ignored.
+
+| Cipher | Letter values | Final letters (ך ם ן ף ץ) |
+|---|---|---|
+| `misparHechrachi` | א=1 … י=10 … ק=100 … ת=400 | same as their regular form |
+| `misparGadol` | same as Hechrachi | 500, 600, 700, 800, 900 |
 
 ```javascript
-import { misparHechrachi } from 'ciphers-gematria';
+import { misparHechrachi, misparGadol } from 'ciphers-gematria';
 
 console.log(misparHechrachi('שלום')); // 376
 console.log(misparHechrachi('שָׁלוֹם')); // 376
+console.log(misparGadol('שלום')); // 936
 ```
 
 Hebrew ciphers are not included in `ciphers()`, which works on Latin text.

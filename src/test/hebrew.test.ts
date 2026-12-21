@@ -1,5 +1,22 @@
 import { describe, it, expect } from 'vitest';
-import { misparHechrachi } from '../index.js';
+import { misparHechrachi, misparGadol } from '../index.js';
+
+// Built from code points (U+05D0..U+05EA) so a mistyped glyph cannot slip in.
+const allLetters = Array.from({ length: 27 }, (_, i) =>
+	String.fromCodePoint(0x05d0 + i),
+);
+const finalLetters = ['ך', 'ם', 'ן', 'ף', 'ץ'];
+const alphabet = allLetters.filter((letter) => !finalLetters.includes(letter));
+
+describe('Hebrew test fixtures', () => {
+	it('has the 22 regular letters and the 5 final letters', () => {
+		expect(alphabet).toHaveLength(22);
+		expect(finalLetters.every((letter) => allLetters.includes(letter)))
+			.toBe(true);
+		expect(alphabet[0]).toBe('א');
+		expect(alphabet[21]).toBe('ת');
+	});
+});
 
 describe('misparHechrachi', () => {
 	it('sums the standard value of each Hebrew letter', () => {
@@ -19,5 +36,23 @@ describe('misparHechrachi', () => {
 
 	it('ignores spaces, punctuation and Latin letters', () => {
 		expect(misparHechrachi('שלום, hello עולם!')).toBe(376 + 146);
+	});
+});
+
+describe('misparGadol', () => {
+	it('gives regular letters their standard value', () => {
+		for (const letter of alphabet) {
+			expect(misparGadol(letter)).toBe(misparHechrachi(letter));
+		}
+	});
+
+	it('continues the sequence after ת with final letters', () => {
+		expect(finalLetters.map((letter) => misparGadol(letter)))
+			.toEqual([500, 600, 700, 800, 900]);
+	});
+
+	it('sums a word, ignoring vowel points', () => {
+		expect(misparGadol('שלום')).toBe(300 + 30 + 6 + 600);
+		expect(misparGadol('שָׁלוֹם')).toBe(936);
 	});
 });

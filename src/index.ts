@@ -31,6 +31,7 @@ export { chaldean } from './ciphers/chaldean.js';
 export { keypad } from './ciphers/keypad.js';
 export { createCipher } from './ciphers/custom.js';
 export { misparHechrachi } from './ciphers/misparHechrachi.js';
+export { misparGadol } from './ciphers/misparGadol.js';
 
 import * as allCiphers from './index.js';
 

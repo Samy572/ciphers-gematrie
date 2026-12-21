@@ -31,4 +31,14 @@ const misparHechrachiTable: Table = {
 	ת: 400,
 };
 
-export { misparHechrachiTable };
+// Final forms continue the sequence after ת (400).
+const misparGadolTable: Table = {
+	...misparHechrachiTable,
+	ך: 500,
+	ם: 600,
+	ן: 700,
+	ף: 800,
+	ץ: 900,
+};
+
+export { misparHechrachiTable, misparGadolTable };
