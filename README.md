@@ -1,6 +1,7 @@
 # Ciphers Gematria
 
 **Ciphers Gematria** is a JavaScript package for calculating **gematria values** using multiple systems (Ordinal, Sumerian, Chaldean, Latin, Satanic, Fibonacci, and more).  
+It also handles **Hebrew text** with **Mispar Hechrachi** and **Mispar Gadol**.  
 It supports **ESM**, is **tree-shakable**, and allows users to import **all ciphers at once** or **just a single cipher**.
 
 ---
@@ -11,6 +12,8 @@ It supports **ESM**, is **tree-shakable**, and allows users to import **all ciph
 npm install ciphers-gematria
 # or with yarn
 yarn add ciphers-gematria
+# or with pnpm
+pnpm add ciphers-gematria
 ```
 
 ## ⚡ Quick start
@@ -181,11 +184,4 @@ Hebrew ciphers are not included in `ciphers()`, which works on Latin text.
       <td >Keypad</td>
     </tr>
 </table>
-
----
-## 🤝Contribution
-
-Contributions are welcome! If you’d like to add a new cipher.
-
-Fork the repository and create a pull request
 
